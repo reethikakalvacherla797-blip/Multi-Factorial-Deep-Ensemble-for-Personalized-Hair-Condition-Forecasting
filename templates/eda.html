@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}EDA - Baldness Prediction System{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h2><i class="fas fa-chart-bar"></i> Exploratory Data Analysis</h2>
+            </div>
+            <div class="card-body">
+                <h4><i class="fas fa-table"></i> Statistical Summary</h4>
+                <div class="table-responsive">
+                    {{ stats|safe }}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h4><i class="fas fa-chart-pie"></i> Data Visualizations</h4>
+            </div>
+            <div class="card-body">
+                {% for graph in graphs %}
+                    <div class="mb-4">
+                        {{ graph|safe }}
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

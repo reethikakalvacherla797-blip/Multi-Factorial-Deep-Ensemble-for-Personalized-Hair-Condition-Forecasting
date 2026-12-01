@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block title %}Performance Comparison - Baldness Prediction System{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h2><i class="fas fa-chart-line"></i> Performance Comparison Across All Targets</h2>
+            </div>
+            <div class="card-body">
+                {% if not trained %}
+                    <div class="alert alert-warning">
+                        <i class="fas fa-exclamation-triangle"></i> {{ message }}
+                        <br><br>
+                        <a href="{{ url_for('home') }}" class="btn btn-primary">
+                            <i class="fas fa-arrow-left"></i> Go to Home to Train Models
+                        </a>
+                    </div>
+                {% else %}
+                    <h4><i class="fas fa-chart-bar"></i> Metric Comparisons</h4>
+                    {% for chart in charts %}
+                        <div class="mb-4">
+                            {{ chart|safe }}
+                        </div>
+                    {% endfor %}
+                    
+                    <h4 class="mt-4"><i class="fas fa-table"></i> Summary Table</h4>
+                    <div class="table-responsive">
+                        <table class="table table-striped table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>Model</th>
+                                    {% for target in all_results.keys() %}
+                                        <th colspan="4" class="text-center">{{ target }}</th>
+                                    {% endfor %}
+                                </tr>
+                                <tr>
+                                    <th></th>
+                                    {% for target in all_results.keys() %}
+                                        <th>A</th>
+                                        <th>P</th>
+                                        <th>R</th>
+                                        <th>F1</th>
+                                    {% endfor %}
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for model in model_names %}
+                                    <tr>
+                                        <td><strong>{{ model }}</strong></td>
+                                        {% for target in all_results.keys() %}
+                                            <td>{{ "%.4f"|format(all_results[target][model].accuracy) }}</td>
+                                            <td>{{ "%.4f"|format(all_results[target][model].precision) }}</td>
+                                            <td>{{ "%.4f"|format(all_results[target][model].recall) }}</td>
+                                            <td>{{ "%.4f"|format(all_results[target][model].f1_score) }}</td>
+                                        {% endfor %}
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

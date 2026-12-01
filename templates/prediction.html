@@ -1,0 +1,166 @@
+{% extends "base.html" %}
+
+{% block title %}Prediction - Baldness Prediction System{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h2><i class="fas fa-search"></i> Hair Health Prediction</h2>
+            </div>
+            <div class="card-body">
+                <p class="lead">Enter patient information to predict hair health outcomes</p>
+                
+                <form method="POST" action="{{ url_for('prediction') }}">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label"><i class="fas fa-dna"></i> Genetics</label>
+                            <select name="genetics" class="form-select" required>
+                                {% if feature_options and 'Genetics' in feature_options %}
+                                    {% for option in feature_options['Genetics'] %}
+                                        <option value="{{ option }}">{{ option }}</option>
+                                    {% endfor %}
+                                {% else %}
+                                    <option value="Yes">Yes</option>
+                                    <option value="No">No</option>
+                                {% endif %}
+                            </select>
+                        </div>
+                        <div class="col-md-6 mb-3">
+
+                        </div>
+                    </div>
+                    
+						<div class="row">
+							<div class="col-md-6 mb-3">
+								<label class="form-label">
+									<i class="fas fa-hospital"></i> Medical Conditions
+								</label>
+								<select name="medical_conditions" class="form-control" required>
+									<option value="No Data" selected>No Data</option>
+									<option value="Alopecia Areata">Alopecia Areata</option>
+									<option value="Androgenetic Alopecia">Androgenetic Alopecia</option>
+									<option value="Dermatitis">Dermatitis</option>
+									<option value="Dermatosis">Dermatosis</option>
+									<option value="Eczema">Eczema</option>
+									<option value="Psoriasis">Psoriasis</option>
+									<option value="Ringworm">Ringworm</option>
+									<option value="Scalp Infection">Scalp Infection</option>
+									<option value="Seborrheic Dermatitis">Seborrheic Dermatitis</option>
+									<option value="Thyroid Problems">Thyroid Problems</option>
+								</select>
+							</div>
+						</div>
+
+                    </div>
+                    
+                    <div class="row">
+						<div class="col-md-6 mb-3">
+							<label class="form-label">
+								<i class="fas fa-apple-alt"></i> Nutritional Deficiencies
+							</label>
+							<select name="nutritional_deficiencies" class="form-control" required>
+								<option value="No Data" selected>No Data</option>
+								<option value="Biotin Deficiency">Biotin Deficiency</option>
+								<option value="Iron Deficiency">Iron Deficiency</option>
+								<option value="Magnesium Deficiency">Magnesium Deficiency</option>
+								<option value="Omega-3 Fatty Acids Deficiency">Omega-3 Fatty Acids Deficiency</option>
+								<option value="Protein Deficiency">Protein Deficiency</option>
+								<option value="Selenium Deficiency">Selenium Deficiency</option>
+								<option value="Vitamin A Deficiency">Vitamin A Deficiency</option>
+								<option value="Vitamin D Deficiency">Vitamin D Deficiency</option>
+								<option value="Vitamin E Deficiency">Vitamin E Deficiency</option>
+								<option value="Zinc Deficiency">Zinc Deficiency</option>
+							</select>
+						</div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label"><i class="fas fa-brain"></i> Stress Level</label>
+                            <select name="stress" class="form-select" required>
+                                <option value="Low">Low</option>
+                                <option value="Moderate">Moderate</option>
+                                <option value="High">High</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label"><i class="fas fa-calendar"></i> Age</label>
+                            <input type="number" name="age" class="form-control" min="18" max="100" value="30" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label"><i class="fas fa-cut"></i> Poor Hair Care Habits</label>
+                            <select name="poor_hair_care" class="form-select" required>
+                                <option value="Yes">Yes</option>
+                                <option value="No">No</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label"><i class="fas fa-tree"></i> Environmental Factors</label>
+                            <select name="environmental_factors" class="form-select" required>
+                                <option value="Yes">Yes</option>
+                                <option value="No">No</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label"><i class="fas fa-smoking"></i> Smoking</label>
+                            <select name="smoking" class="form-select" required>
+                                <option value="Yes">Yes</option>
+                                <option value="No">No</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label"><i class="fas fa-weight"></i> Weight Loss</label>
+                            <select name="weight_loss" class="form-select" required>
+                                <option value="Yes">Yes</option>
+                                <option value="No">No</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary w-100">
+                        <i class="fas fa-search"></i> Predict
+                    </button>
+                </form>
+                
+                {% if show_results %}
+                <div class="mt-4">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4><i class="fas fa-chart-pie"></i> Prediction Results</h4>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="alert alert-info">
+                                        <h5><i class="fas fa-head-side-cough"></i> Hair Loss</h5>
+                                        <h3>{{ predictions['Hair Loss'] }}</h3>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="alert alert-info">
+                                        <h5><i class="fas fa-pills"></i> Medications & Treatments</h5>
+                                        <h3>{{ predictions['Medications & Treatments'] }}</h3>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="alert alert-info">
+                                        <h5><i class="fas fa-venus-mars"></i> Hormonal Changes</h5>
+                                        <h3>{{ predictions['Hormonal Changes'] }}</h3>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

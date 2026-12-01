@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Baldness Prediction System{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h2><i class="fas fa-home"></i> Welcome, {{ user.name }}!</h2>
+            </div>
+            <div class="card-body">
+                <p class="lead">Welcome to the Baldness Prediction System based on Lifestyle and Healthcare Data.</p>
+                <p>This system provides comprehensive analysis of hair health using machine learning classifiers.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-4">
+        <div class="card text-center">
+            <div class="card-body">
+                <i class="fas fa-chart-bar fa-4x mb-3"></i>
+                <h4>Exploratory Data Analysis</h4>
+                <p>View statistical summaries and data distributions</p>
+                <a href="{{ url_for('eda') }}" class="btn btn-primary">
+                    <i class="fas fa-arrow-right"></i> View EDA
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card text-center">
+            <div class="card-body">
+                <i class="fas fa-brain fa-4x mb-3"></i>
+                <h4>Performance Comparison</h4>
+                <p>Compare all classifiers across all targets</p>
+                <a href="{{ url_for('performance_comparison') }}" class="btn btn-primary">
+                    <i class="fas fa-arrow-right"></i> View Comparison
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card text-center">
+            <div class="card-body">
+                <i class="fas fa-chart-line fa-4x mb-3"></i>
+                <h4>Classification Analysis</h4>
+                <p>Analyze Hair Loss, Medications & Hormonal Changes</p>
+                <div class="btn-group-vertical w-100">
+                    <a href="{{ url_for('hair_loss_analysis') }}" class="btn btn-primary mb-2">Hair Loss</a>
+                    <a href="{{ url_for('medications_analysis') }}" class="btn btn-primary mb-2">Medications</a>
+                    <a href="{{ url_for('hormonal_analysis') }}" class="btn btn-primary">Hormonal</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h4><i class="fas fa-cogs"></i> Model Training</h4>
+            </div>
+            <div class="card-body">
+                <p>Train machine learning models for different target variables:</p>
+                <div class="row">
+                    <div class="col-md-4">
+                        <button class="btn btn-primary w-100 mb-2" onclick="trainModels('Hair Loss')">
+                            <i class="fas fa-play"></i> Train Hair Loss Models
+                        </button>
+                    </div>
+                    <div class="col-md-4">
+                        <button class="btn btn-primary w-100 mb-2" onclick="trainModels('Medications & Treatments')">
+                            <i class="fas fa-play"></i> Train Medications Models
+                        </button>
+                    </div>
+                    <div class="col-md-4">
+                        <button class="btn btn-primary w-100 mb-2" onclick="trainModels('Hormonal Changes')">
+                            <i class="fas fa-play"></i> Train Hormonal Models
+                        </button>
+                    </div>
+                </div>
+                <div id="training-status" class="mt-3"></div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+function trainModels(target) {
+    const statusDiv = document.getElementById('training-status');
+    statusDiv.innerHTML = '<div class="alert alert-info"><i class="fas fa-spinner fa-spin"></i> Training models for ' + target + '... This may take a few minutes.</div>';
+    
+    fetch('/train_models', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({target: target})
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.status === 'success') {
+            statusDiv.innerHTML = '<div class="alert alert-success"><i class="fas fa-check-circle"></i> ' + data.message + '</div>';
+        } else {
+            statusDiv.innerHTML = '<div class="alert alert-danger"><i class="fas fa-exclamation-circle"></i> Error: ' + data.message + '</div>';
+        }
+    })
+    .catch(error => {
+        statusDiv.innerHTML = '<div class="alert alert-danger"><i class="fas fa-exclamation-circle"></i> Error: ' + error + '</div>';
+    });
+}
+</script>
+{% endblock %}
