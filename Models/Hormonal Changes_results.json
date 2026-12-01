@@ -1,0 +1,121 @@
+{
+  "SVM": {
+    "accuracy": 0.53625,
+    "precision": 0.5636336574125078,
+    "recall": 0.53625,
+    "f1_score": 0.4963638598373112,
+    "confusion_matrix": [
+      [
+        106,
+        303
+      ],
+      [
+        68,
+        323
+      ]
+    ],
+    "classification_report": "              precision    recall  f1-score   support\n\n          No       0.61      0.26      0.36       409\n         Yes       0.52      0.83      0.64       391\n\n    accuracy                           0.54       800\n   macro avg       0.56      0.54      0.50       800\nweighted avg       0.56      0.54      0.50       800\n"
+  },
+  "Logistic Regression": {
+    "accuracy": 0.57,
+    "precision": 0.5809283649212977,
+    "recall": 0.57,
+    "f1_score": 0.560687402918184,
+    "confusion_matrix": [
+      [
+        174,
+        235
+      ],
+      [
+        109,
+        282
+      ]
+    ],
+    "classification_report": "              precision    recall  f1-score   support\n\n          No       0.61      0.43      0.50       409\n         Yes       0.55      0.72      0.62       391\n\n    accuracy                           0.57       800\n   macro avg       0.58      0.57      0.56       800\nweighted avg       0.58      0.57      0.56       800\n"
+  },
+  "Decision Tree": {
+    "accuracy": 0.5575,
+    "precision": 0.5593047551566683,
+    "recall": 0.5575,
+    "f1_score": 0.5567081949058693,
+    "confusion_matrix": [
+      [
+        210,
+        199
+      ],
+      [
+        155,
+        236
+      ]
+    ],
+    "classification_report": "              precision    recall  f1-score   support\n\n          No       0.58      0.51      0.54       409\n         Yes       0.54      0.60      0.57       391\n\n    accuracy                           0.56       800\n   macro avg       0.56      0.56      0.56       800\nweighted avg       0.56      0.56      0.56       800\n"
+  },
+  "KNN": {
+    "accuracy": 0.81,
+    "precision": 0.8113744327961195,
+    "recall": 0.81,
+    "f1_score": 0.8099572475951773,
+    "confusion_matrix": [
+      [
+        321,
+        88
+      ],
+      [
+        64,
+        327
+      ]
+    ],
+    "classification_report": "              precision    recall  f1-score   support\n\n          No       0.83      0.78      0.81       409\n         Yes       0.79      0.84      0.81       391\n\n    accuracy                           0.81       800\n   macro avg       0.81      0.81      0.81       800\nweighted avg       0.81      0.81      0.81       800\n"
+  },
+  "Gradient Boosting": {
+    "accuracy": 0.67375,
+    "precision": 0.6781018500924729,
+    "recall": 0.67375,
+    "f1_score": 0.672710403190575,
+    "confusion_matrix": [
+      [
+        251,
+        158
+      ],
+      [
+        103,
+        288
+      ]
+    ],
+    "classification_report": "              precision    recall  f1-score   support\n\n          No       0.71      0.61      0.66       409\n         Yes       0.65      0.74      0.69       391\n\n    accuracy                           0.67       800\n   macro avg       0.68      0.68      0.67       800\nweighted avg       0.68      0.67      0.67       800\n"
+  },
+  "AdaBoost": {
+    "accuracy": 0.56875,
+    "precision": 0.5762196190892012,
+    "recall": 0.56875,
+    "f1_score": 0.5627832760459879,
+    "confusion_matrix": [
+      [
+        185,
+        224
+      ],
+      [
+        121,
+        270
+      ]
+    ],
+    "classification_report": "              precision    recall  f1-score   support\n\n          No       0.60      0.45      0.52       409\n         Yes       0.55      0.69      0.61       391\n\n    accuracy                           0.57       800\n   macro avg       0.58      0.57      0.56       800\nweighted avg       0.58      0.57      0.56       800\n"
+  },
+  "Probabilistic Ensemble DL": {
+    "accuracy": 0.99375,
+    "precision": 0.9938289141414142,
+    "recall": 0.99375,
+    "f1_score": 0.993750634933287,
+    "confusion_matrix": [
+      [
+        404,
+        5
+      ],
+      [
+        0,
+        391
+      ]
+    ],
+    "classification_report": "              precision    recall  f1-score   support\n\n          No       1.00      0.99      0.99       409\n         Yes       0.99      1.00      0.99       391\n\n    accuracy                           0.99       800\n   macro avg       0.99      0.99      0.99       800\nweighted avg       0.99      0.99      0.99       800\n"
+  }
+}
